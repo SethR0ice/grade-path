@@ -1,18 +1,78 @@
-'use strict';
 // Pure grade math. Takes Canvas assignment groups (with assignments + submission) and returns
 // where your grade ends up, every unfinished item ranked by grade points per hour, and the
 // shortest list of items that reaches a target. No network, so it is easy to test.
 
-// Rough minutes for a fresh item, guessed from its title. Override with opts.minutes(title).
-const defaultMinutes = n =>
+/** The subset of Canvas's Submission object this uses. */
+export interface Submission {
+  score?: number | null;
+  submitted_at?: string | null;
+  workflow_state?: string;
+}
+
+/** The subset of Canvas's Assignment object this uses. */
+export interface Assignment {
+  id: number;
+  name: string;
+  points_possible: number;
+  due_at?: string | null;
+  lock_at?: string | null;
+  html_url?: string;
+  omit_from_final_grade?: boolean;
+  submission_types?: string[];
+  submission?: Submission;
+}
+
+/** GET /api/v1/courses/:id/assignment_groups?include[]=assignments&include[]=submission */
+export interface AssignmentGroup {
+  name: string;
+  group_weight: number;
+  assignments?: Assignment[];
+}
+
+export interface RankedItem {
+  id: number;
+  title: string;
+  category: string;
+  done_pct: number;
+  grade_points: number;
+  est_minutes: number;
+  per_hour: number;
+  due: string | null;
+  locks: string | null;
+  url: string | null;
+}
+
+export interface Plan {
+  term_end_if_nothing_more: number | null;
+  pending_if_graded_full?: number;
+  max_possible_if_all_done?: number;
+  categories: { category: string; weight: number; earned: number; possible: number }[];
+  pending: string[];
+  ranked: RankedItem[];
+  plan_to_target?: { target: number; reached: boolean; hours: number; steps: { title: string; est_minutes: number; grade_after: number }[] };
+}
+
+export interface PlanOptions {
+  /** Grade to plan for, e.g. 80 for a B. */
+  target?: number;
+  /** Minutes a fresh item takes, from its title. */
+  minutes?: (title: string) => number;
+}
+
+interface Open { w: number; total: number; points: number }
+
+/** Rough minutes for a fresh item, guessed from its title. */
+export const defaultMinutes = (n: string): number =>
   /participation|reading/i.test(n) ? 30 : /challenge/i.test(n) ? 45 : /final/i.test(n) ? 90
     : /quiz|exam/i.test(n) ? 25 : /discussion/i.test(n) ? 60 : 45;
 
-const round = x => +x.toFixed(1);
+const round = (x: number) => +x.toFixed(1);
 
-function plan(groups, { target, minutes = defaultMinutes } = {}) {
+export function plan(groups: AssignmentGroup[], { target, minutes = defaultMinutes }: PlanOptions = {}): Plan {
   const weighted = groups.some(g => g.group_weight > 0);
-  const categories = [], todo = [], pending = [];
+  const categories: Plan['categories'] = [];
+  const todo: (Open & Omit<RankedItem, 'grade_points' | 'est_minutes' | 'per_hour'>)[] = [];
+  const pending: (Open & { title: string })[] = [];
   let termEnd = 0, weightSum = 0;
 
   for (const g of groups) {
@@ -20,7 +80,7 @@ function plan(groups, { target, minutes = defaultMinutes } = {}) {
     const total = list.reduce((s, a) => s + a.points_possible, 0);
     if (!total || (weighted && !g.group_weight)) continue;
     const w = weighted ? g.group_weight : total;
-    const earned = list.reduce((s, a) => s + ((a.submission && a.submission.score) || 0), 0);
+    const earned = list.reduce((s, a) => s + (a.submission?.score || 0), 0);
     termEnd += w * earned / total;
     weightSum += w;
     categories.push({ category: g.name, weight: w, earned, possible: total });
@@ -41,8 +101,8 @@ function plan(groups, { target, minutes = defaultMinutes } = {}) {
   }
   if (!weightSum) return { term_end_if_nothing_more: null, categories, pending: [], ranked: [] };
 
-  const gainOf = t => 100 * t.w * t.points / t.total / weightSum;
-  const ranked = todo.map(t => {
+  const gainOf = (t: Open) => 100 * t.w * t.points / t.total / weightSum;
+  const ranked: RankedItem[] = todo.map(t => {
     const gain = gainOf(t);
     // A half-finished item only costs the half that is left.
     const m = Math.max(10, Math.round(minutes(t.title) * (1 - t.done_pct / 100)));
@@ -52,7 +112,7 @@ function plan(groups, { target, minutes = defaultMinutes } = {}) {
 
   const now = 100 * termEnd / weightSum;
   const pendingGain = pending.reduce((s, p) => s + gainOf(p), 0);
-  const out = {
+  const out: Plan = {
     term_end_if_nothing_more: round(now),
     pending_if_graded_full: round(now + pendingGain),
     max_possible_if_all_done: round(now + pendingGain + ranked.reduce((s, r) => s + r.grade_points, 0)),
@@ -64,7 +124,7 @@ function plan(groups, { target, minutes = defaultMinutes } = {}) {
   if (target != null) {
     // Greedy by points per hour. Each item is small next to the gap, so greedy is close to optimal here.
     let g = now + pendingGain, mins = 0;
-    const steps = [];
+    const steps: { title: string; est_minutes: number; grade_after: number }[] = [];
     for (const r of ranked) {
       if (g >= target) break;
       g += r.grade_points; mins += r.est_minutes;
@@ -74,5 +134,3 @@ function plan(groups, { target, minutes = defaultMinutes } = {}) {
   }
   return out;
 }
-
-module.exports = { plan, defaultMinutes };

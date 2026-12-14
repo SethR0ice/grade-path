@@ -3,7 +3,8 @@
 **The fastest way to the grade you want.** grade-path reads your Canvas course, ranks every unfinished item by *grade points per hour*, and lists the shortest set of items that gets you to a target grade.
 
 [![test](https://github.com/SethR0ice/grade-path/actions/workflows/test.yml/badge.svg)](https://github.com/SethR0ice/grade-path/actions/workflows/test.yml)
-![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+![zero runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 Canvas tells you your grade. It doesn't tell you which assignment to do next. grade-path does.
@@ -84,7 +85,7 @@ const groups = /* GET /api/v1/courses/:id/assignment_groups?include[]=assignment
 const p = plan(groups, { target: 80, minutes: title => /essay/i.test(title) ? 120 : 30 });
 ```
 
-`plan()` is pure (no network calls), so you can feed it data from any source.
+`plan()` is pure (no network calls), so you can feed it data from any source. It ships with TypeScript types (`AssignmentGroup`, `Plan`, `RankedItem`).
 
 ## How it works
 

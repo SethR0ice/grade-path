@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { plan } = require('../lib/plan');
+const { plan } = require('../dist/plan');
 const sample = require('../examples/sample-course.json');
 
 const item = (id, points, submission, ext) => ({
