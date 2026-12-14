@@ -37,7 +37,7 @@ $ grade-path 123456 --target 80
 Try it right now on sample data, with no account or token needed:
 
 ```
-npx grade-path --demo --target 80
+npx github:SethR0ice/grade-path --demo --target 80
 ```
 
 ## What it gets right that a spreadsheet doesn't
@@ -51,7 +51,7 @@ npx grade-path --demo --target 80
 ## Install
 
 ```
-npm install -g grade-path
+npm install -g github:SethR0ice/grade-path
 ```
 
 Get a token: in Canvas, open **Account → Settings → + New Access Token**. Then:

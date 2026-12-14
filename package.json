@@ -14,7 +14,8 @@
   "scripts": {
     "build": "tsc",
     "test": "tsc && node --test",
-    "prepublishOnly": "npm test"
+    "prepublishOnly": "npm test",
+    "prepare": "tsc"
   },
   "engines": {
     "node": ">=18"
