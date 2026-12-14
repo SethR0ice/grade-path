@@ -1,0 +1,14 @@
+{
+  "name": "grade-path",
+  "version": "0.1.0",
+  "description": "The fastest way to the grade you want: ranks unfinished Canvas work by grade points per hour and plans the shortest path to a target. CLI + MCP server. Zero dependencies.",
+  "bin": { "grade-path": "bin/grade-path.js", "grade-path-mcp": "mcp.js" },
+  "main": "lib/plan.js",
+  "files": ["bin", "lib", "examples", "mcp.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["canvas", "canvas-lms", "grades", "students", "mcp", "cli", "study-planner", "zero-dependency"],
+  "repository": { "type": "git", "url": "git+https://github.com/SethR0ice/grade-path.git" },
+  "author": "Seth Rice (R0ice)",
+  "license": "MIT"
+}

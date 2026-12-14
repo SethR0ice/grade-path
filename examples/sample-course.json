@@ -1,0 +1,263 @@
+[
+ {
+  "name": "Reading activities",
+  "group_weight": 20,
+  "assignments": [
+   {
+    "id": 1,
+    "name": "Unit 1 Reading Activities",
+    "points_possible": 100,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/1",
+    "due_at": "2026-12-02T23:59:00Z",
+    "submission_types": [
+     "external_tool"
+    ],
+    "submission": {
+     "score": 100,
+     "submitted_at": "2026-11-01T00:00:00Z",
+     "workflow_state": "graded"
+    }
+   },
+   {
+    "id": 2,
+    "name": "Unit 2 Reading Activities",
+    "points_possible": 100,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/2",
+    "due_at": "2026-12-03T23:59:00Z",
+    "submission_types": [
+     "external_tool"
+    ],
+    "submission": {
+     "score": 40,
+     "submitted_at": "2026-11-01T00:00:00Z",
+     "workflow_state": "graded"
+    }
+   },
+   {
+    "id": 3,
+    "name": "Unit 3 Reading Activities",
+    "points_possible": 100,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/3",
+    "due_at": "2026-12-04T23:59:00Z",
+    "submission_types": [
+     "external_tool"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   },
+   {
+    "id": 4,
+    "name": "Unit 4 Reading Activities",
+    "points_possible": 100,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/4",
+    "due_at": "2026-12-05T23:59:00Z",
+    "submission_types": [
+     "external_tool"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Challenge sets",
+  "group_weight": 20,
+  "assignments": [
+   {
+    "id": 5,
+    "name": "Unit 1 Challenge Set",
+    "points_possible": 100,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/5",
+    "due_at": "2026-12-06T23:59:00Z",
+    "submission_types": [
+     "external_tool"
+    ],
+    "submission": {
+     "score": 85,
+     "submitted_at": "2026-11-01T00:00:00Z",
+     "workflow_state": "graded"
+    }
+   },
+   {
+    "id": 6,
+    "name": "Unit 2 Challenge Set",
+    "points_possible": 100,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/6",
+    "due_at": "2026-12-07T23:59:00Z",
+    "submission_types": [
+     "external_tool"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   },
+   {
+    "id": 7,
+    "name": "Unit 3 Challenge Set",
+    "points_possible": 100,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/7",
+    "due_at": "2026-12-08T23:59:00Z",
+    "submission_types": [
+     "external_tool"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Discussions",
+  "group_weight": 15,
+  "assignments": [
+   {
+    "id": 8,
+    "name": "Discussion: Introduce Yourself",
+    "points_possible": 20,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/8",
+    "due_at": "2026-12-09T23:59:00Z",
+    "submission_types": [
+     "online_text_entry"
+    ],
+    "submission": {
+     "score": 20,
+     "submitted_at": "2026-11-01T00:00:00Z",
+     "workflow_state": "graded"
+    }
+   },
+   {
+    "id": 9,
+    "name": "Discussion: Logic in Daily Life",
+    "points_possible": 20,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/9",
+    "due_at": "2026-12-01T23:59:00Z",
+    "submission_types": [
+     "online_text_entry"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": "2026-11-20T00:00:00Z",
+     "workflow_state": "submitted"
+    }
+   },
+   {
+    "id": 10,
+    "name": "Discussion: Truth Tables",
+    "points_possible": 20,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/10",
+    "due_at": "2026-12-02T23:59:00Z",
+    "submission_types": [
+     "online_text_entry"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Quizzes",
+  "group_weight": 20,
+  "assignments": [
+   {
+    "id": 11,
+    "name": "Quiz 1",
+    "points_possible": 50,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/11",
+    "due_at": "2026-12-03T23:59:00Z",
+    "submission_types": [
+     "online_text_entry"
+    ],
+    "submission": {
+     "score": 41,
+     "submitted_at": "2026-11-01T00:00:00Z",
+     "workflow_state": "graded"
+    }
+   },
+   {
+    "id": 12,
+    "name": "Quiz 2",
+    "points_possible": 50,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/12",
+    "due_at": "2026-12-04T23:59:00Z",
+    "submission_types": [
+     "online_text_entry"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   },
+   {
+    "id": 13,
+    "name": "Quiz 3",
+    "points_possible": 50,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/13",
+    "due_at": "2026-12-05T23:59:00Z",
+    "submission_types": [
+     "online_text_entry"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Final project",
+  "group_weight": 25,
+  "assignments": [
+   {
+    "id": 14,
+    "name": "Final Project",
+    "points_possible": 200,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/14",
+    "due_at": "2026-12-06T23:59:00Z",
+    "submission_types": [
+     "online_text_entry"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Extra credit",
+  "group_weight": 0,
+  "assignments": [
+   {
+    "id": 15,
+    "name": "Bonus Puzzle",
+    "points_possible": 10,
+    "html_url": "https://canvas.example.edu/courses/1/assignments/15",
+    "due_at": "2026-12-07T23:59:00Z",
+    "submission_types": [
+     "online_text_entry"
+    ],
+    "submission": {
+     "score": null,
+     "submitted_at": null,
+     "workflow_state": "unsubmitted"
+    }
+   }
+  ]
+ }
+]
